@@ -91,10 +91,10 @@ init_wallpaper() {
 }
 
 init_desktop() {
+   init_wallpaper
    init_fcitx5
    init_polkit
    init_icon_theme
-   init_wallpaper
 }
 
 #################################################################################
