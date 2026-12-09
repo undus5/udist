@@ -3,6 +3,9 @@
 -- disable floating window
 swayimg.overlay = false
 
+swayimg.viewer.default_scale = "fit"
+
+swayimg.text.font = "sans"
 swayimg.text.timeout = 0
 swayimg.text.color = 0xffeeeeee
 swayimg.text.background = 0x88000000
