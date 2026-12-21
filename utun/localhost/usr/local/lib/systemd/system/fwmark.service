@@ -3,9 +3,10 @@ After=network.target network-online.target
 Requires=network-online.target
 
 [Service]
-Type=oneshot
-ExecStart=/usr/bin/bash /usr/local/bin/fwmark.sh
-RemainAfterExit=yes
+Type=simple
+ExecStart=/usr/local/bin/fwmark.sh
+Restart=always
+RestartSec=5
 
 [Install]
 WantedBy=multi-user.target
