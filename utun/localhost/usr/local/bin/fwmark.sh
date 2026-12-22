@@ -16,14 +16,15 @@ reset_ip_route () {
    ip rule add fwmark ${fwmark} table 100
 }
 
-printf "[%s] start watching ip rules\n" $(date +%Y-%m-%dT%H:%M:%S)
 # ip route show table 100
 # ip rule list fwmark 0x1
 rules=$(ip rule list fwmark ${fwmark})
 while true; do
+   printf "[%s] test ip rules\n" $(date +%Y-%m-%dT%H:%M:%S)
    if [[ -z "$rules" ]]; then
       reset_ip_route
-      printf "[%s] reset ip route\n" $(date +%Y-%m-%dT%H:%M:%S)
+      printf "[%s] reset ip rules\n" $(date +%Y-%m-%dT%H:%M:%S)
    fi
+   printf "[%s] sleep\n" $(date +%Y-%m-%dT%H:%M:%S)
    sleep 5
 done
