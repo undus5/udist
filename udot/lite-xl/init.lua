@@ -14,19 +14,10 @@ local style = require "core.style"
 local font_size = 16 * SCALE
 local fonts_loaded = {}
 
-local font_dir = USERDIR .. "/fonts/"
+local font_dir = USERDIR .. "/fonts"
 
-local ttf_latin = font_dir .. "JetBrainsMonoNL-Regular.ttf"
-local ttf_sc = font_dir .. "SarasaTermSC-Regular.ttf"
-local ttf_tc = font_dir .. "SarasaTermTC-Regular.ttf"
-local ttf_jp = font_dir .. "SarasaTermJ-Regular.ttf"
-local ttf_kr = font_dir .. "SarasaTermK-Regular.ttf"
-
-local ttf_italic_latin = font_dir .. "JetBrainsMonoNL-Italic.ttf"
-local ttf_italic_sc = font_dir .. "SarasaTermSC-Italic.ttf"
-local ttf_italic_tc = font_dir .. "SarasaTermTC-Italic.ttf"
-local ttf_italic_jp = font_dir .. "SarasaTermJ-Italic.ttf"
-local ttf_italic_kr = font_dir .. "SarasaTermK-Italic.ttf"
+local ttf_regular = font_dir .. "/JetBrainsMapleMono-Regular.ttf"
+local ttf_italic = font_dir .. "/JetBrainsMapleMono-Italic.ttf"
 
 local function file_exists(path)
    local f = io.open(path, "r")
@@ -37,44 +28,12 @@ local function file_exists(path)
    return false
 end
 
-if file_exists(ttf_latin) then
-  table.insert(fonts_loaded, renderer.font.load(ttf_latin, font_size))
+if file_exists(ttf_regular) then
+  table.insert(fonts_loaded, renderer.font.load(ttf_regular, font_size))
 end
 
-if file_exists(ttf_sc) then
-  table.insert(fonts_loaded, renderer.font.load(ttf_sc, font_size))
-end
-
-if file_exists(ttf_tc) then
-  table.insert(fonts_loaded, renderer.font.load(ttf_tc, font_size))
-end
-
-if file_exists(ttf_jp) then
-  table.insert(fonts_loaded, renderer.font.load(ttf_jp, font_size))
-end
-
-if file_exists(ttf_kr) then
-  table.insert(fonts_loaded, renderer.font.load(ttf_kr, font_size))
-end
-
-if file_exists(ttf_italic_latin) then
-  table.insert(fonts_loaded, renderer.font.load(ttf_italic_latin, font_size))
-end
-
-if file_exists(ttf_italic_sc) then
-  table.insert(fonts_loaded, renderer.font.load(ttf_italic_sc, font_size))
-end
-
-if file_exists(ttf_italic_tc) then
-  table.insert(fonts_loaded, renderer.font.load(ttf_italic_tc, font_size))
-end
-
-if file_exists(ttf_italic_jp) then
-  table.insert(fonts_loaded, renderer.font.load(ttf_italic_jp, font_size))
-end
-
-if file_exists(ttf_italic_kr) then
-  table.insert(fonts_loaded, renderer.font.load(ttf_italic_kr, font_size))
+if file_exists(ttf_italic) then
+  table.insert(fonts_loaded, renderer.font.load(ttf_italic, font_size))
 end
 
 if #fonts_loaded > 0 then
