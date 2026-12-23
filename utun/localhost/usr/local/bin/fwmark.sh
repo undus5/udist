@@ -9,7 +9,7 @@ trap "exit 0" SIGTERM SIGINT
 tblmark=100
 fwmark=0x1
 
-reset_ip_route () {
+reset_fwmark_rules () {
    ip route del local default table ${tblmark} &>/dev/null
    ip route add local default dev lo table ${tblmark}
    ip rule del fwmark ${fwmark} &>/dev/null
@@ -18,13 +18,13 @@ reset_ip_route () {
 
 # ip route show table 100
 # ip rule list fwmark 0x1
-rules=$(ip rule list fwmark ${fwmark})
+date_pattern="%Y-%m-%dT%H:%M:%S"
+printf "[%s] start watching fwmark rules\n" $(date +${date_pattern})
 while true; do
-   printf "[%s] test ip rules\n" $(date +%Y-%m-%dT%H:%M:%S)
+   rules=$(ip rule list fwmark ${fwmark})
    if [[ -z "$rules" ]]; then
-      reset_ip_route
-      printf "[%s] reset ip rules\n" $(date +%Y-%m-%dT%H:%M:%S)
+      reset_fwmark_rules
+      printf "[%s] rules missing, reset fwmark rules\n" $(date +${date_pattern})
    fi
-   printf "[%s] sleep\n" $(date +%Y-%m-%dT%H:%M:%S)
    sleep 5
 done
