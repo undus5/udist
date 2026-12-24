@@ -3,7 +3,9 @@
 -- disable floating window
 swayimg.overlay = false
 
-swayimg.viewer.default_scale = "fit"
+local default_scale = "fit"
+local current_scale = default_scale
+swayimg.viewer.default_scale = default_scale
 
 -- swayimg.text.font = "sans"
 swayimg.text.timeout = 0
@@ -24,6 +26,15 @@ end)
 
 swayimg.viewer.on_key("i", function()
    swayimg.text.visible = not swayimg.text.visible
+end)
+
+swayimg.viewer.on_key("o", function()
+   if current_scale == default_scale then
+      current_scale = "optimal"
+   else
+      current_scale = default_scale
+   end
+   swayimg.viewer.set_fix_scale(current_scale)
 end)
 
 swayimg.viewer.on_key("h", function()
