@@ -3,9 +3,11 @@
 -- disable floating window
 swayimg.overlay = false
 
-local default_scale = "fit"
-local current_scale = default_scale
-swayimg.viewer.default_scale = default_scale
+local primary_scale = "optimal"
+local alternate_scale = "fit"
+local current_scale = primary_scale
+swayimg.viewer.default_scale = primary_scale
+swayimg.viewer.set_window_background(0xff080808)
 
 -- swayimg.text.font = "sans"
 swayimg.text.timeout = 0
@@ -20,21 +22,21 @@ swayimg.viewer.text = {
 
 -- keybindings
 
+swayimg.viewer.on_key("o", function()
+   if current_scale == primary_scale then
+      current_scale = alternate_scale
+   else
+      current_scale = primary_scale
+   end
+   swayimg.viewer.set_fix_scale(current_scale)
+end)
+
 swayimg.viewer.on_key("q", function()
    swayimg.exit()
 end)
 
 swayimg.viewer.on_key("i", function()
    swayimg.text.visible = not swayimg.text.visible
-end)
-
-swayimg.viewer.on_key("o", function()
-   if current_scale == default_scale then
-      current_scale = "optimal"
-   else
-      current_scale = default_scale
-   end
-   swayimg.viewer.set_fix_scale(current_scale)
 end)
 
 swayimg.viewer.on_key("h", function()
@@ -47,7 +49,7 @@ end)
 
 swayimg.viewer.on_key("j", function()
    local step = 0.2
-   if swayimg.viewer.scale < 2.0 then
+   if swayimg.viewer.scale < 20.0 then
       swayimg.viewer.scale = swayimg.viewer.scale + step
    end
 end)
