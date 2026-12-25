@@ -2,5 +2,5 @@ set selection-clipboard clipboard
 set scroll-full-overlap 0.06
 set font "monospace normal 15"
 # 'ctrl-r' invert colors
-set recolor-lightcolor "#080808"
-set recolor-darkcolor "#ebdbb2"
+set recolor-lightcolor "#121212"
+set recolor-darkcolor "#f5f5f5"
