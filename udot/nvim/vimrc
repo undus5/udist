@@ -50,27 +50,28 @@ set nowrap
 set linebreak
 " new lines inherit the indentation of previous lines
 set autoindent
-" use spaces instead of tabs
-set expandtab
 
-" indent by spaces when hitting tab
-set softtabstop=3
+" use spaces instead of tabs
+"set expandtab
+
 " show existing tab with spaces width
 set tabstop=3
+" indent by spaces when hitting tab
+set softtabstop=3
 " when indenting with ‘>’, use spaces width
 set shiftwidth=3
+
+" disable automatically insert comment leader
+autocmd FileType * setlocal formatoptions-=ro
 
 " force using tab indentation for caddy server config file
 autocmd BufRead,BufNewFile [Cc]addyfile set filetype=caddyfile
 autocmd FileType caddyfile setlocal noexpandtab
 
-" disable automatically insert comment leader
-autocmd FileType * setlocal formatoptions-=ro
-
-"autocmd FileType json setlocal ts=2 sts=2 sw=2
-"autocmd FileType lua setlocal ts=2 sts=2 sw=2
-"autocmd FileType toml setlocal ts=2 sts=2 sw=2
-"autocmd FileType yaml setlocal ts=2 sts=2 sw=2
+"autocmd FileType json setlocal ts=3 sts=3 sw=3
+"autocmd FileType lua setlocal ts=3 sts=3 sw=3
+"autocmd FileType toml setlocal ts=3 sts=3 sw=3
+"autocmd FileType yaml setlocal ts=3 sts=3 sw=3
 
 
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""

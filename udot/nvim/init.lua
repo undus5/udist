@@ -1,7 +1,21 @@
+-- helper
+function file_exists (path)
+   local f = io.open(path, "r")
+   if f then
+      f:close()
+      return true
+   else
+      return false
+   end
+end
+
 -- load basic vimrc
-local script_path = debug.getinfo(1, "S").source:match("^@(.+)$")
-local script_dir = script_path:match("^(.*[\\/])")
-vim.cmd('source ' .. script_dir .. '/vimrc')
+local self_path = debug.getinfo(1, "S").source:match("^@(.+)$")
+local self_dir = self_path:match("^(.*[\\/])")
+vim.cmd('source ' .. self_dir .. '/vimrc')
+if file_exists(self_dir .. "/filetypes.vim") then
+   vim.cmd('source ' .. self_dir .. '/filetypes.vim')
+end
 
 -- pathogen
 vim.fn['pathogen#infect']('plugins/{}')
