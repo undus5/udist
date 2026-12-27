@@ -46,3 +46,5 @@ fuzzy finder, to let it respect `.gitignore`, git repo needs to be initialized.
 
 [modus-themes.nvim](https://github.com/miikanissi/modus-themes.nvim)
 current colorscheme
+
+[mattn/emmet-vim](https://github.com/mattn/emmet-vim)
